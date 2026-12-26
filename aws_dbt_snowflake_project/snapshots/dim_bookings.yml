@@ -1,0 +1,11 @@
+snapshots:
+  - name: dim_bookings
+    relation:  ref('bookings')
+    description: booking dimension snapshot
+    config:
+      database: AIRBNB
+      schema: GOLD
+      strategy: timestamp
+      unique_key: BOOKING_ID
+      updated_at: CREATED_AT
+      dbt_valid_to_current: "to_date('9999-12-31')"
